@@ -2,7 +2,7 @@
   {
     "id": "curly-table-lamp",
     "name": "Curly Table Lamp",
-    "price": "¥36,300 (inc. tax)",
+    "price": "¥43,000 (inc. tax)",
     "image": "images/work - curly/1.curly.webp",
     "hoverImage": "images/work - curly/2.curly.webp",
     "page": "curly-table-lamp_shop.html",
@@ -11,7 +11,7 @@
   {
     "id": "curly-wall-lamp",
     "name": "Curly Wall Lamp",
-    "price": "¥34,100 (inc. tax)",
+    "price": "¥40,700 (inc. tax)",
     "image": "images/shop - curly wall lamp/1.curly-wall.webp",
     "hoverImage": "images/shop - curly wall lamp/5.curly-wall.webp",
     "page": "curly-wall-lamp_shop.html",
