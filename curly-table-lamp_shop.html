@@ -17,6 +17,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="liminal-light-s.css">
+    <link rel="stylesheet" href="light-switch.css?v=2">
         <script src="config.js"></script>
     <!-- Amplitude Analytics -->
     <script defer src="https://cdn.amplitude.com/libs/analytics-browser-2.11.1-min.js.gz" crossorigin="anonymous"></script>
@@ -48,8 +49,11 @@
             </div>
         </div>
         <div class="work-images">
-            <img src="images/work - curly/1.curly.webp" alt="Curly Table Lamp, a curled washi paper shade on a cylindrical aluminum base" class="lightbox-trigger">
-            <img src="images/work - curly/2.curly.webp" alt="Curly Table Lamp lit, the washi shade glowing warm" class="lightbox-trigger">
+            <div class="light-frame">
+                <img src="images/work - curly/1.curly.webp" alt="Curly Table Lamp, a curled washi paper shade on a cylindrical aluminum base" class="lightbox-trigger">
+                <img src="images/work - curly/2.curly.webp" alt="Curly Table Lamp lit, the washi shade glowing warm" class="lightbox-trigger lit-photo">
+                <button type="button" class="light-switch" aria-pressed="false"><span class="light-dot" aria-hidden="true"></span><span class="light-label">Turn on</span></button>
+            </div>
             <img src="images/work - curly/3.curly.webp" alt="Curly Table Lamp from the side, the paper shade leaning on its aluminum base" class="lightbox-trigger">
             <img src="images/work - curly/4.curly.webp" alt="Curly Table Lamp from the front, both curled edges of the shade meeting at the top" class="lightbox-trigger">
             <img src="images/work - curly/5.curly.webp" alt="Curly Table Lamp, showing the metal pins that hold the shade" class="lightbox-trigger">
@@ -66,6 +70,7 @@
 
     <script src="https://js.stripe.com/v3/"></script>
     <script src="script.min.js?v=21" defer></script>
+    <script src="light-switch.js?v=1" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const lightbox = document.getElementById('lightbox');

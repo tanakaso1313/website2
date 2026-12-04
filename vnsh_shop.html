@@ -17,6 +17,11 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="vnsh_shop.css">
+    <link rel="stylesheet" href="light-switch.css?v=2">
+    <style>
+        .light-switch { color: #000 !important; }
+        body.lit .light-switch { color: #fff !important; }
+    </style>
     <script src="config.js"></script>
     <!-- Amplitude Analytics -->
     <script defer src="https://cdn.amplitude.com/libs/analytics-browser-2.11.1-min.js.gz" crossorigin="anonymous"></script>
@@ -49,6 +54,11 @@
              </div>
         </div>
         <div class="work-images">
+            <div class="light-frame">
+                <img src="images/work - vnsh/7.c.jpg のコピー_result_result.webp" alt="Vnsh unlit, two floor lamps of thin aluminum pipe in a white room" class="lightbox-trigger">
+                <img src="images/work - vnsh/8.cc.jpg のコピー_result_result.webp" alt="Vnsh lit, the pipes disappearing into the light they cast on the wall" class="lightbox-trigger lit-photo">
+                <button type="button" class="light-switch" aria-pressed="false"><span class="light-dot" aria-hidden="true"></span><span class="light-label">Turn on</span></button>
+            </div>
             <img src="images/work - vnsh/1.DSC02181_result_result.webp" alt="Vnsh Image 1" class="lightbox-trigger">
             <img src="images/work - vnsh/2.DSC02201 (2)_result_result.webp" alt="Vnsh Image 2" class="lightbox-trigger">
             <img src="images/work - vnsh/3.a.jpg のコピー_result_result.webp" alt="Vnsh Image 3" class="lightbox-trigger">
@@ -67,6 +77,7 @@
     </main>
     <script src="https://js.stripe.com/v3/"></script>
     <script src="script.min.js?v=21" defer></script>
+    <script src="light-switch.js?v=1" defer></script>
     <!-- Lightbox functionality -->
     <script src="lightbox.js"></script>
     
