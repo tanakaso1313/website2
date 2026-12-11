@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Curly is a table lamp by SOTANAKA, shaped by the curl that paper keeps from being rolled for storage and transport.">
+    <meta name="description" content="Curly is a paper lamp by SOTANAKA, made in table and wall versions, shaped by the curl that paper keeps from being rolled for storage and transport.">
     <meta name="author" content="SOTANAKA">
     <meta name="robots" content="index, follow">
     <meta property="og:title" content="Curly | SOTANAKA">
-    <meta property="og:description" content="Curly is a table lamp by SOTANAKA, shaped by the curl that paper keeps from being rolled for storage and transport.">
+    <meta property="og:description" content="Curly is a paper lamp by SOTANAKA, made in table and wall versions, shaped by the curl that paper keeps from being rolled for storage and transport.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sotanaka.com/curly">
-    <meta property="og:image" content="https://sotanaka.com/images/work - curly/1.curly.webp">
+    <meta property="og:image" content="https://sotanaka.com/images/work%20-%20curly/1.curly.webp">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://sotanaka.com/curly">
     <title>Curly | SOTANAKA</title>
@@ -37,8 +37,8 @@
       },
       "dateCreated": "2026",
       "url": "https://sotanaka.com/curly",
-      "image": "https://sotanaka.com/images/work - curly/1.curly.webp",
-      "description": "Curly is a table lamp by SOTANAKA, shaped by the curl that paper keeps from being rolled for storage and transport.",
+      "image": "https://sotanaka.com/images/work%20-%20curly/1.curly.webp",
+      "description": "Curly is a paper lamp by SOTANAKA, made in table and wall versions, shaped by the curl that paper keeps from being rolled for storage and transport.",
       "material": "Japanese washi paper, aluminum",
       "category": "Lighting"
     }
@@ -84,6 +84,24 @@
         @media (prefers-reduced-motion: reduce) {
             .light-frame .lit-photo, body, .work-content, footer, .site-name, .site-nav { transition: none; }
         }
+        .arrange-frame { position: relative; margin-bottom: 2em; }
+        .arrange-frame img { margin-bottom: 0 !important; display: block; width: 100%; height: auto; }
+        .arrange-frame img + img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .arrange-frame img:first-child { position: relative; }
+        .arrange-frame img { opacity: 0; z-index: 0; pointer-events: none; transition: opacity 1.2s ease; }
+        .arrange-frame img.was-shown { opacity: 1; z-index: 1; transition: none; }
+        .arrange-frame img.is-shown { opacity: 1; z-index: 2; pointer-events: auto; }
+        .arrange-switch {
+            position: absolute; top: 14px; left: 14px; z-index: 3;
+            display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 8px 10px;
+            background: none; border: 0; cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; color: #000 !important;
+            font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+        }
+        .arrange-switch:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+        body.lit .work-content .arrange-switch, body.lit .work-content .arrange-switch * { color: #000 !important; }
+        @media (prefers-reduced-motion: reduce) {
+            .arrange-frame img { transition: none; }
+        }
     </style>
 </head>
 <body>
@@ -102,7 +120,7 @@
             <h2>Curly</h2>
             <p class="work-year">2026</p>
             <div class="work-text">
-                <p>Curly is a table lamp that draws its form from material memory, utilizing the curvature paper retains from being rolled and wrapped during storage and transport. Anchored by minimal hardware to a cylindrical aluminum base, the curling sheet creates a self-supporting shade that diffuses a warm, soft light, while a coiled wire carries that same curved gesture outward.</p>
+                <p>Curly is a lighting work that draws its form from material memory, utilizing the curvature paper retains from being rolled and wrapped during storage and transport. The curling sheet creates a self-supporting shade that diffuses a warm, soft light, while a coiled wire carries that same curved gesture outward. The table version is anchored by minimal hardware to a cylindrical aluminum base; the wall version is mounted directly to the wall.</p>
             </div>
             <dl class="work-specs">
                 <dt>Material</dt><dd>Japanese washi paper, aluminum</dd>
@@ -122,6 +140,16 @@
             <img src="images/work - curly/5.curly.webp" alt="Curly from another angle, showing the metal pins that hold the shade" class="lightbox-trigger">
             <img src="images/work - curly/7.curly.webp" alt="Close-up looking into the shade, the paper curling around the inner frame" class="lightbox-trigger">
             <img src="images/work - curly/9.curly.webp" alt="The coiled black cord of Curly running across the floor" class="lightbox-trigger">
+            <img src="images/archive - ataw2026/6.ataw2026.webp" alt="Curly table lamp on a wooden box among white lattice works at Form, From Fukui, Ataw" class="lightbox-trigger">
+            <img src="images/archive - ataw2026/8.ataw2026.webp" alt="Curly table lamp on a white plinth by the window at Form, From Fukui, Ataw" class="lightbox-trigger">
+            <div class="arrange-frame" data-arrange>
+                <img src="images/shop - curly wall lamp/1.curly-wall.webp" alt="Curly Wall Lamp on a white wall, shade curled into a near square, its coiled cord hanging below" class="lightbox-trigger is-shown">
+                <img src="images/shop - curly wall lamp/2.curly-wall.webp" alt="Curly Wall Lamp on a white wall, shade tilted with one corner turned under, its coiled cord hanging below" class="lightbox-trigger">
+                <img src="images/shop - curly wall lamp/3.curly-wall.webp" alt="Curly Wall Lamp on a white wall, shade leaning, both corners curled, its coiled cord hanging below" class="lightbox-trigger">
+                <img src="images/shop - curly wall lamp/4.curly-wall.webp" alt="Curly Wall Lamp on a white wall, shade swept out to one side, its coiled cord hanging below" class="lightbox-trigger">
+                <img src="images/shop - curly wall lamp/5.curly-wall.webp" alt="Curly Wall Lamp on a white wall, shade opened into a wide trapezoid, its coiled cord hanging below" class="lightbox-trigger">
+                <button type="button" class="arrange-switch" hidden><span>Rearrange</span></button>
+            </div>
         </div>
     </main>
 
@@ -149,6 +177,31 @@
             label.textContent = on ? 'Turn off' : 'Turn on';
         });
     })();
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var frame = document.querySelector('[data-arrange]');
+        if (!frame) return;
+        var shots = Array.prototype.slice.call(frame.querySelectorAll('img'));
+        var btn = frame.querySelector('.arrange-switch');
+        if (shots.length < 2) return;
+        btn.hidden = false;
+        btn.setAttribute('aria-label', 'Rearrange: show arrangement 2 of ' + shots.length);
+        var current = 0;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var settle = 0;
+        btn.addEventListener('click', function () {
+            clearTimeout(settle);
+            shots.forEach(function (img) { img.classList.remove('was-shown'); });
+            shots[current].classList.remove('is-shown');
+            shots[current].classList.add('was-shown');
+            current = (current + 1) % shots.length;
+            shots[current].classList.add('is-shown');
+            var prev = shots[(current - 1 + shots.length) % shots.length];
+            settle = setTimeout(function () { prev.classList.remove('was-shown'); }, reduce ? 0 : 1300);
+            btn.setAttribute('aria-label', 'Rearrange: show arrangement ' + ((current + 1) % shots.length + 1) + ' of ' + shots.length);
+        });
+    });
     </script>
 </body>
 </html>
