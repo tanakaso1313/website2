@@ -239,7 +239,7 @@
         .plate { display: block; width: 28vw; }
         /* one frame for every photo; 3:4 photos lose a thin slice at the sides */
         .plate img { width: 100%; aspect-ratio: 2 / 3; height: auto; display: block; object-fit: cover; }
-        .plate-name { margin-top: 12px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #000; }
+        .plate-name { margin-top: 12px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #000; }
         /* NEW tag (works.js isNew): a small outlined label beside the name */
         .plate-new { display: inline-block; margin-left: 8px; padding: 1px 4px 0; border: 1px solid #000;
             font-size: 8px; letter-spacing: 0.16em; line-height: 1.4; vertical-align: 1px; }
@@ -279,6 +279,7 @@
             .column { gap: 12vh; padding: 8vh 0; }
             /* as wide as a phone allows, but never taller than the space between the bars */
             .plate { width: min(78vw, calc((100vh - 150px) / 1.5)); }
+            .plate-name { font-size: 11px; }
             .midline, .topline {
                 mix-blend-mode: normal; color: #000; background: #fff;
                 padding: 14px 16px; letter-spacing: 0.12em; font-size: 11px;
