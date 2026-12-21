@@ -20,25 +20,35 @@ const SHIP = {
 //            (box L x W x H cm / 5000): '1.0' bills up to 1.0kg EMS, '1.5' up to 1.5kg.
 //            When adding a product, set its band from its packed box size.
 //   jpOnly : ship to Japan only (large / high-value pieces).
+//   colors : the piece is made in the colors listed in COLORS; any other color text is refused.
+//   sizes  : size label -> the one price that size is sold at; any other size or pairing is refused.
 // Any productId not listed here, or any price not in its `prices`, is rejected.
 // This blocks price-swapping, the Japan-only bypass, tampering, and
 // discontinued products being bought via direct link (they aren't listed).
 const PRODUCTS = {
-  'LO / 01':        { name: 'LO / 01',        prices: ['price_1Tg9jJEcQzNRltK0LVYhUP9Y'], band: '1.0' },
-  'LO / 02':        { name: 'LO / 02',        prices: ['price_1Tg9jwEcQzNRltK0lbf6q7ww'], band: '1.0' },
-  'LO / 03':        { name: 'LO / 03',        prices: ['price_1Tg9kfEcQzNRltK0cVsG7ijI'], band: '1.0' },
-  'LO / 04':        { name: 'LO / 04',        prices: ['price_1Tg9t4EcQzNRltK0yBzsZk7c'], band: '1.0' },
-  'LO / 05':        { name: 'LO / 05',        prices: ['price_1Tg9mgEcQzNRltK0GT9qPqns'], band: '1.5' },
-  'LO / 06':        { name: 'LO / 06',        prices: ['price_1TgA1QEcQzNRltK0ls5ZWMvU'], band: '1.5' },
-  'LO / 07':        { name: 'LO / 07',        prices: ['price_1TgA1QEcQzNRltK0N8PcDhrB'], band: '1.5' },
-  'LO / 10':        { name: 'LO / 10',        prices: ['price_1USa9nEcQzNRltK0V3oR7ByV'], band: '1.5' },
-  'LO / 23':        { name: 'LO / 23',        prices: ['price_1SVmcPEcQzNRltK0T1pRh1kt'], band: '1.5' },
-  'LO_HORSE':       { name: 'LO Horse',       prices: ['price_1SlKWcEcQzNRltK0Bi9GW64L', 'price_1SlKX3EcQzNRltK0lTUSdxTK'], band: '1.5' },
+  'LO / 01':        { name: 'LO / 01',        prices: ['price_1Tg9jJEcQzNRltK0LVYhUP9Y'], band: '1.0', colors: true },
+  'LO / 02':        { name: 'LO / 02',        prices: ['price_1Tg9jwEcQzNRltK0lbf6q7ww'], band: '1.0', colors: true },
+  'LO / 03':        { name: 'LO / 03',        prices: ['price_1Tg9kfEcQzNRltK0cVsG7ijI'], band: '1.0', colors: true },
+  'LO / 04':        { name: 'LO / 04',        prices: ['price_1Tg9t4EcQzNRltK0yBzsZk7c'], band: '1.0', colors: true },
+  'LO / 05':        { name: 'LO / 05',        prices: ['price_1Tg9mgEcQzNRltK0GT9qPqns'], band: '1.5', colors: true },
+  'LO / 06':        { name: 'LO / 06',        prices: ['price_1TgA1QEcQzNRltK0ls5ZWMvU'], band: '1.5', colors: true },
+  'LO / 07':        { name: 'LO / 07',        prices: ['price_1TgA1QEcQzNRltK0N8PcDhrB'], band: '1.5', colors: true },
+  'LO / 10':        { name: 'LO / 10',        prices: ['price_1USa9nEcQzNRltK0V3oR7ByV'], band: '1.5', colors: true },
+  'LO / 23':        { name: 'LO / 23',        prices: ['price_1SVmcPEcQzNRltK0T1pRh1kt'], band: '1.5', colors: true },
+  'LO_HORSE':       { name: 'LO Horse',       prices: ['price_1SlKWcEcQzNRltK0Bi9GW64L', 'price_1SlKX3EcQzNRltK0lTUSdxTK'], band: '1.5', colors: true,
+                      sizes: { Small: 'price_1SlKWcEcQzNRltK0Bi9GW64L', Large: 'price_1SlKX3EcQzNRltK0lTUSdxTK' } },
   'VNSH':           { name: 'Vnsh',           prices: ['price_1SRanLEcQzNRltK0IPX6MFwN'], jpOnly: true },
-  'LIMINAL LAMP S': { name: 'Liminal Lamp S', prices: ['price_1SvC2BEcQzNRltK0YfYIxscH'], jpOnly: true },
+  'LIMINAL LAMP S': { name: 'Liminal Lamp S', prices: ['price_1SvC2BEcQzNRltK0YfYIxscH'], jpOnly: true, colors: true },
   'CURLY TABLE LAMP': { name: 'Curly Table Lamp', prices: ['price_1Ui3RvEcQzNRltK0LGrzhnv7'], jpOnly: true },
   'CURLY WALL LAMP':  { name: 'Curly Wall Lamp',  prices: ['price_1Ui3T1EcQzNRltK08URfPTLO'], jpOnly: true },
 };
+
+// The stored color labels the shop pages send (script.js colorOptions). These are data:
+// Stripe metadata and analytics hold them verbatim, so add a new one here before a page offers it.
+const COLORS = [
+  'white', 'grey', 'warm grey', 'light khaki', 'natural', 'olive grey',
+  'neon red', 'berry pink', 'milk orange', 'yellow', 'neon yellow', 'green', 'neon green', 'blue',
+];
 
 // --- Shipping regions (buyer picks one on the product page) ---
 // Each region maps to its Stripe-supported destination countries
@@ -143,10 +153,16 @@ module.exports = async (req, res) => {
       return res.status(400).json({ error: 'Invalid cancel URL' });
     }
 
-    if (color && (typeof color !== 'string' || color.length > 50)) {
+    // Color and size are shown on Stripe's payment page and stored on the order,
+    // so only the values this piece is really sold in are accepted.
+    if (color && !(typeof color === 'string' && product.colors && COLORS.includes(color))) {
       return res.status(400).json({ error: 'Invalid color' });
     }
-    if (size && (typeof size !== 'string' || size.length > 50)) {
+    if (product.sizes) {
+      if (typeof size !== 'string' || !Object.prototype.hasOwnProperty.call(product.sizes, size) || product.sizes[size] !== priceId) {
+        return res.status(400).json({ error: 'Invalid size' });
+      }
+    } else if (size) {
       return res.status(400).json({ error: 'Invalid size' });
     }
 
